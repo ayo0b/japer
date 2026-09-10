@@ -1,0 +1,459 @@
+
+<!-- برمجة و تطوير أ.أيوب رضي +973 38388911  -->
+ <!-- برمجة و تطوير أ.أيوب رضي +973 38388911  -->
+
+ <!-- برمجة و تطوير أ.أيوب رضي +973 38388911  -->
+
+ <!-- برمجة و تطوير أ.أيوب رضي +973 38388911  -->
+
+<!-- برمجة و تطوير أ.أيوب رضي +973 38388911  -->
+
+<!-- برمجة و تطوير أ.أيوب رضي +973 38388911  -->
+
+<!-- برمجة و تطوير أ.أيوب رضي +973 38388911  -->
+
+<!-- برمجة و تطوير أ.أيوب رضي +973 38388911  -->
+
+<!-- برمجة و تطوير أ.أيوب رضي +973 38388911  -->
+
+<!-- برمجة و تطوير أ.أيوب رضي +973 38388911  -->
+
+<!-- برمجة و تطوير أ.أيوب رضي +973 38388911  -->
+
+<!-- برمجة و تطوير أ.أيوب رضي +973 38388911  -->
+
+<!-- برمجة و تطوير أ.أيوب رضي +973 38388911  -->
+
+<!-- برمجة و تطوير أ.أيوب رضي +973 38388911  -->
+
+<!-- برمجة و تطوير أ.أيوب رضي +973 38388911  -->
+
+<!-- برمجة و تطوير أ.أيوب رضي +973 38388911  -->
+
+<!-- برمجة و تطوير أ.أيوب رضي +973 38388911  -->
+
+<!-- برمجة و تطوير أ.أيوب رضي +973 38388911  -->
+
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة تواصل أولياء الأمور - Microsoft Teams</title>
+    
+    <!-- Google Fonts & Tailwind CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        teams: {
+                            50: '#f0f3ff',
+                            100: '#e1e7fe',
+                            500: '#615fff',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 50%, #e0e7ff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.08), 
+                        0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .glass-dropdown {
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid #e0e7ff;
+            transition: all 0.3s ease;
+        }
+
+        .glass-dropdown:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+        }
+
+        .card-3d-wrap {
+            perspective: 1000px;
+        }
+        
+        .card-3d-inner {
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s ease;
+            transform-style: preserve-3d;
+        }
+
+        .card-3d-wrap:hover .card-3d-inner {
+            transform: translateY(-6px) rotateX(2deg) rotateY(-1deg);
+            box-shadow: 0 30px 60px rgba(79, 70, 229, 0.15);
+        }
+
+        .teams-btn {
+            background: linear-gradient(135deg, #5b5fc7 0%, #464eb8 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(91, 95, 199, 0.35);
+        }
+
+        .teams-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(91, 95, 199, 0.5);
+        }
+    </style>
+</head>
+<body class="relative flex flex-col justify-between min-h-screen text-slate-800">
+
+    <!-- Three.js Ambient Background -->
+    <div id="canvas-container"></div>
+
+    <!-- Main Content Container -->
+    <div class="relative z-10 flex-grow flex flex-col items-center justify-center p-4 sm:p-6 md:p-10">
+
+        <!-- Header -->
+        <header class="text-center mb-8 max-w-2xl">
+
+            <img style="height: 10%;"
+            src="img/logo.png"
+            alt="Logo"
+            class="form-img"
+
+        />
+
+            <div class="inline-flex items-center gap-3 bg-white/90 border border-indigo-100 px-5 py-2 rounded-full shadow-sm mb-4">
+                <i class="fa-solid fa-graduation-cap text-indigo-600 text-lg"></i>
+                <span class="text-sm font-bold text-indigo-900">
+
+
+            
+                      منصة تواصل أولياء الأمور 
+
+                
+
+
+
+                    
+                </span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight mb-3">
+                التواصل المباشر مع 
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600">معلمي المدرسة</span>
+            </h2>
+            <p class="text-slate-600 font-medium text-base sm:text-lg">
+                قم باختيار القسم للتعرف على معلّميك والتواصل معهم فوراً عبر Microsoft Teams
+            </p>
+        </header>
+
+        <!-- Main Card Interface -->
+        <main class="w-full max-w-xl">
+            <div class="card-3d-wrap">
+                <div class="card-3d-inner glass-card rounded-3xl p-6 sm:p-8">
+                    
+                    <!-- Selection Form -->
+                    <div class="space-y-6">
+                        
+                        <!-- 1. Department Selection -->
+                        <div>
+                            <label class="block text-slate-700 font-bold mb-2 text-sm sm:text-base flex items-center gap-2">
+                                <i class="fa-solid fa-layer-group text-indigo-600"></i>
+                                <span>١. اختر القسم / التخصص:</span>
+                            </label>
+                            <div class="relative">
+                                <select id="deptSelect" onchange="onDeptChange()" class="glass-dropdown w-full px-4 py-3.5 rounded-2xl text-slate-800 font-bold text-base outline-none appearance-none cursor-pointer">
+                                    <option value="" disabled selected>-- اختر القسم المطلوب --</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center px-4 text-indigo-600">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Teacher Selection -->
+                        <div id="teacherWrapper" class="opacity-50 pointer-events-none transition-all duration-300">
+                            <label class="block text-slate-700 font-bold mb-2 text-sm sm:text-base flex items-center gap-2">
+                                <i class="fa-solid fa-user-tie text-indigo-600"></i>
+                                <span>٢. اختر اسم المعلم:</span>
+                            </label>
+                            <div class="relative">
+                                <select id="teacherSelect" onchange="onTeacherChange()" class="glass-dropdown w-full px-4 py-3.5 rounded-2xl text-slate-800 font-bold text-base outline-none appearance-none cursor-pointer">
+                                    <option value="" disabled selected>-- اختر المعلم --</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center px-4 text-indigo-600">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Divider -->
+                    <hr class="my-6 border-slate-200/80">
+
+                    <!-- Teacher Details Card Output (Hidden Initially) -->
+                    <div id="resultCard" class="hidden transition-all duration-500 ease-in-out">
+                        <div class="bg-gradient-to-br from-indigo-50/80 to-purple-50/80 border border-indigo-100 rounded-2xl p-6 text-center relative overflow-hidden shadow-inner">
+                            
+                            <!-- Teacher Avatar / Icon -->
+                            <div class="w-16 h-16 bg-white rounded-2xl mx-auto mb-3 flex items-center justify-center shadow-md text-indigo-600 text-2xl font-black border border-indigo-100">
+                                <i class="fa-solid fa-chalkboard-user"></i>
+                            </div>
+
+                            <!-- Name -->
+                            <h3 id="displayTeacherName" class="text-xl font-black text-slate-900 mb-1"></h3>
+                            
+                            <!-- Department Tag -->
+                            <span id="displayTeacherDept" class="inline-block bg-indigo-100 text-indigo-700 font-bold text-xs px-3 py-1 rounded-full mb-3"></span>
+
+                            <!-- Email Container -->
+                            <!-- <div class="flex items-center justify-center gap-2 bg-white/90 border border-slate-200 rounded-xl py-2 px-4 max-w-sm mx-auto mb-6 text-sm text-slate-700 shadow-sm">
+                                <i class="fa-regular fa-envelope text-indigo-500"></i>
+                                <span id="displayTeacherEmail" class="font-semibold dir-rtl"></span>
+                            </div> -->
+
+                            <!-- Teams Deep Linking Button -->
+                            <a id="teamsLinkBtn" href="#" target="_blank" class="teams-btn w-full inline-flex items-center justify-center gap-3 text-white font-bold py-3.5 px-6 rounded-2xl text-base shadow-lg cursor-pointer">
+                                <i class="fa-solid fa-comments text-xl"></i>
+                                <span>بدء المحادثة المباشرة عبر Teams</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Initial Hint Placeholder -->
+                    <div id="hintPlaceholder" class="text-center py-6 text-slate-400">
+                        <i class="fa-solid fa-hand-pointer text-3xl mb-2 text-indigo-300 animate-bounce"></i>
+                        <p class="text-sm font-medium">يرجى اختيار القسم أولاً ثم المعلم لبدأ التواصل </p>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-8 text-center text-xs text-slate-500 font-medium">
+                                 منصة تواصل أولياء الأمور© 2026 - برمجة و تطوير :أ.أيوب رضي
+
+        </footer>
+
+    </div>
+
+    <!-- JavaScript Data & Logic -->
+    <script>
+        // Updated Full Dataset from text file
+        const teachersData = [
+            { dept: "القيادة العليا", name: "صادق محمد علي العرادي", email: "720306485@moe.bh" },
+            { dept: "القيادة العليا", name: "علي حسين جعفر إبراهيم", email: "900802359@moe.bh" },
+            { dept: "القيادة العليا", name: "هاني عبدالله عيسى الحايكي", email: "780804678@moe.bh" },
+            { dept: "القيادة العليا", name: "هاني عبدالله عيسى الحايكي", email: "840303378@moe.bh" },
+            { dept: "الاختصاصيون والفنيون", name: "عمار جلال راشد السيب", email: "910209120@moe.bh" },
+            { dept: "الاختصاصيون والفنيون", name: "حسين عبدالرسول علي محمد", email: "841002126@moe.bh" },
+            { dept: "الاختصاصيون والفنيون", name: "ابراهيم عبدالله السيد حسين ابراهيم", email: "811209369@moe.bh" },
+            { dept: "الاختصاصيون والفنيون", name: "حسين شهاب احمد شهاب", email: "820803944@moe.bh" },
+            { dept: "الاختصاصيون والفنيون", name: "محمد محسن عبدالكريم شهاب", email: "760408238@moe.bh" },
+            { dept: "الاختصاصيون والفنيون", name: "ميثم علي حسن مكي", email: "800210115@moe.bh" },
+            { dept: "المراسل", name: "جاسم محمد علي عبدالرضا", email: "930400984@moe.bh" },
+            { dept: "التربية الخاصة", name: "السيدعلي محمد مجيد حسين", email: "841002320@moe.bh" },
+            { dept: "التربية الخاصة", name: "حسين عبدالأمير علي النشيط", email: "930101200@moe.bh" },
+            { dept: "التربية الخاصة", name: "ياسر محمد علي جاسم", email: "810103656@moe.bh" },
+            { dept: "التربية الخاصة", name: "يوسف عبدالمنعم محمود دهده", email: "750179112@moe.bh" },
+            { dept: "التربية الخاصة", name: "حسين نبيل سيد حسن", email: "700469800@moe.bh" },
+            { dept: "اللغة العربية", name: "أسامة علوي جواد الوداعي", email: "730106322@moe.bh" },
+            { dept: "اللغة العربية", name: "ابراهيم حسين عبدالله ابراهيم", email: "960108866@moe.bh" },
+            { dept: "اللغة العربية", name: "طارق مهدي جاسم الحسيني", email: "750901985@moe.bh" },
+            { dept: "اللغة العربية", name: "عبدالحميد فرج الله عبدالحميد البشبيشى", email: "860169219@moe.bh" },
+            { dept: "اللغة العربية", name: "عيسى سعيد عيسى راشد", email: "980701538@moe.bh" },
+            { dept: "اللغة العربية", name: "محمد عواد صبح عقلة", email: "981102921@moe.bh" },
+            { dept: "التربية الرياضية", name: "توفيق عيسى منصور عبدالحسن", email: "720305047@moe.bh" },
+            { dept: "التربية الرياضية", name: "السيدماجد حسين علي حسين", email: "760206171@moe.bh" },
+            { dept: "التربية الرياضية", name: "احمد حسن جاسم خميس", email: "780706293@moe.bh" },
+            { dept: "التربية الرياضية", name: "صادق موسى سعيد المقابي", email: "950806447@moe.bh" },
+            { dept: "التربية الرياضية", name: "علي محمد علي محمد حسن", email: "920703712@moe.bh" },
+            { dept: "التربية الرياضية", name: "علي عبدالقادر علي داوود", email: "930704959@moe.bh" },
+            { dept: "البرامج", name: "حسين سعيد حسين علي", email: "771104871@moe.bh" },
+            { dept: "البرامج", name: "اشرف حافظ عبدالمنعم حسين", email: "720435250@moe.bh" },
+            { dept: "البرامج", name: "ايهاب سعدالدين محمد مصطفى", email: "650922735@moe.bh" },
+            { dept: "البرامج", name: "ايوب رضي أيوب عبدالنبي", email: "951202162@moe.bh" },
+            { dept: "البرامج", name: "عبدالكريم عبدالله عبدالكريم شهاب", email: "831004002@moe.bh" },
+            { dept: "البرامج", name: "حسن عبدالله ابراهيم الشداخ", email: "750016701@moe.bh" },
+            { dept: "البرامج", name: "محمد عبدالرضا احمد عبدالله", email: "820902802@moe.bh" },
+            { dept: "نظام الفصل", name: "عبدالغفار محمد محسن المرزوق", email: "720102570@moe.bh" },
+            { dept: "نظام الفصل", name: "احمد ابراهيم احمد الاسكافي", email: "920909698@moe.bh" },
+            { dept: "نظام الفصل", name: "احمد جابر احمد سلمان", email: "980206766@moe.bh" },
+            { dept: "نظام الفصل", name: "احمد عبدالجليل كاظم الفرساني", email: "890407622@moe.bh" },
+            { dept: "نظام الفصل", name: "احمد محمد علي احمد علي", email: "930605209@moe.bh" },
+            { dept: "نظام الفصل", name: "حسين محمد ابراهيم علي", email: "960406050@moe.bh" },
+            { dept: "نظام الفصل", name: "مجتبى ابراهيم محمد خليل", email: "30806720@moe.bh" },
+            { dept: "نظام الفصل", name: "حسن علي ملاحسن المعلم", email: "930207033@moe.bh" },
+            { dept: "نظام الفصل", name: "علي اسماعيل عبدالنبي كاظم", email: "920801714@moe.bh" },
+            { dept: "نظام الفصل", name: "علي جاسم علي حسن", email: "820702404@moe.bh" },
+            { dept: "نظام الفصل", name: "علي عبدالرضا صالح كاظم", email: "740901961@moe.bh" },
+            { dept: "نظام الفصل", name: "علي عبدالله حبيب محمد", email: "731202236@moe.bh" },
+            { dept: "نظام الفصل", name: "محمد زين الدين حسين نصيف", email: "940702312@moe.bh" },
+            { dept: "نظام الفصل", name: "محمود عبدعلي يعقوب الفتلاوي", email: "941203999@moe.bh" },
+            { dept: "نظام الفصل", name: "محمد صالح علي جاسم", email: "900906359@moe.bh" },
+            { dept: "نظام الفصل", name: "عبدالكريم حميد كسار الطائي", email: "20703651@moe.bh" },
+            { dept: "نظام الفصل", name: "محمود عبدالله عمران عبدالله", email: "920407730@moe.bh" },
+            { dept: "نظام الفصل", name: "احمد جابر احمد عتيق", email: "910101582@moe.bh" },
+            { dept: "اللغة الإنجليزية", name: "حسن علي حسن سلمان", email: "750907673@moe.bh" },
+            { dept: "اللغة الإنجليزية", name: "احمد عبدالواحد عبدالله الجمري", email: "961202602@moe.bh" },
+            { dept: "اللغة الإنجليزية", name: "السيدبسام علي صادق الوداعي", email: "820703974@moe.bh" },
+            { dept: "اللغة الإنجليزية", name: "السيدحسين مجيد حسن ابراهيم", email: "950908452@moe.bh" },
+            { dept: "اللغة الإنجليزية", name: "حسن عيسى صالح الشهابي", email: "811003841@moe.bh" },
+            { dept: "اللغة الإنجليزية", name: "علي إبراهيم محمد علي", email: "801205298@moe.bh" },
+            { dept: "اللغة الإنجليزية", name: "علي عبدالله علي مهدي", email: "960307460@moe.bh" },
+            { dept: "اللغة الإنجليزية", name: "محمد جمعة عبدالله الغانم", email: "990607828@moe.bh" },
+            { dept: "الرياضيات والعلوم", name: "أحمد حسن كاظم مفتاح", email: "701206586@moe.bh" },
+            { dept: "الرياضيات والعلوم", name: "جواد كامل عبدالوهاب الجمري", email: "871203006@moe.bh" },
+            { dept: "الرياضيات والعلوم", name: "حسن جعفر عبدالحسين حمادة", email: "10900888@moe.bh" },
+            { dept: "الرياضيات والعلوم", name: "حسين علي محسن سعدون", email: "950301558@moe.bh" },
+            { dept: "الرياضيات والعلوم", name: "طالب جعفر طالب الغسرة", email: "910804230@moe.bh" },
+            { dept: "الرياضيات والعلوم", name: "علي مهدي احمد جاسم", email: "811008169@moe.bh" },
+            { dept: "الرياضيات والعلوم", name: "عماد محمد محمد عنبر", email: "801529190@moe.bh" },
+            { dept: "الرياضيات والعلوم", name: "ياسر سلمان جاسم عيسى", email: "990300501@moe.bh" },
+            { dept: "الرياضيات والعلوم", name: "ياسين شهاب احمد شهاب", email: "851101135@moe.bh" },
+            { dept: "التربية الإسلامية", name: "علي حبيب احمد سلطان", email: "860600378@moe.bh" },
+            { dept: "الاجتماعيات", name: "جلال محمد علي المرزوق", email: "780902700@moe.bh" },
+            { dept: "الاجتماعيات", name: "السيدشرف هاشم شرف علي", email: "760206660@moe.bh" }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            populateDepartments();
+            initThreeJS();
+        });
+
+        function populateDepartments() {
+            const deptSelect = document.getElementById('deptSelect');
+            const departments = [...new Set(teachersData.map(item => item.dept))];
+
+            departments.forEach(dept => {
+                const option = document.createElement('option');
+                option.value = dept;
+                option.textContent = dept;
+                deptSelect.appendChild(option);
+            });
+        }
+
+        function onDeptChange() {
+            const selectedDept = document.getElementById('deptSelect').value;
+            const teacherSelect = document.getElementById('teacherSelect');
+            const teacherWrapper = document.getElementById('teacherWrapper');
+
+            teacherSelect.innerHTML = '<option value="" disabled selected>-- اختر المعلم --</option>';
+            
+            const filteredTeachers = teachersData.filter(t => t.dept === selectedDept);
+
+            filteredTeachers.forEach((teacher, idx) => {
+                const option = document.createElement('option');
+                option.value = idx;
+                option.textContent = teacher.name;
+                teacherSelect.appendChild(option);
+            });
+
+            teacherWrapper.classList.remove('opacity-50', 'pointer-events-none');
+            document.getElementById('resultCard').classList.add('hidden');
+            document.getElementById('hintPlaceholder').classList.remove('hidden');
+        }
+
+        function onTeacherChange() {
+            const selectedDept = document.getElementById('deptSelect').value;
+            const teacherIdx = document.getElementById('teacherSelect').value;
+            const filteredTeachers = teachersData.filter(t => t.dept === selectedDept);
+            const teacher = filteredTeachers[teacherIdx];
+
+            if (!teacher) return;
+
+            document.getElementById('displayTeacherName').textContent = teacher.name;
+            document.getElementById('displayTeacherDept').textContent = teacher.dept;
+            // document.getElementById('displayTeacherEmail').textContent = teacher.email;
+
+            // Deep link to Microsoft Teams Chat
+            const teamsDeepLink = `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(teacher.email)}`;
+            document.getElementById('teamsLinkBtn').href = teamsDeepLink;
+
+            document.getElementById('hintPlaceholder').classList.add('hidden');
+            document.getElementById('resultCard').classList.remove('hidden');
+        }
+
+        function initThreeJS() {
+            const container = document.getElementById('canvas-container');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            container.appendChild(renderer.domElement);
+
+            const geometryGroup = new THREE.Group();
+            const material = new THREE.MeshNormalMaterial({ wireframe: true, transparent: true, opacity: 0.12 });
+
+            for (let i = 0; i < 16; i++) {
+                const size = Math.random() * 2 + 0.5;
+                const mesh = new THREE.Mesh(
+                    i % 2 === 0 ? new THREE.IcosahedronGeometry(size, 1) : new THREE.TorusGeometry(size, 0.3, 16, 50),
+                    material
+                );
+
+                mesh.position.x = (Math.random() - 0.5) * 30;
+                mesh.position.y = (Math.random() - 0.5) * 30;
+                mesh.position.z = (Math.random() - 0.5) * 20;
+
+                mesh.rotation.x = Math.random() * Math.PI;
+                mesh.rotation.y = Math.random() * Math.PI;
+
+                geometryGroup.add(mesh);
+            }
+
+            scene.add(geometryGroup);
+            camera.position.z = 15;
+
+            function animate() {
+                requestAnimationFrame(animate);
+                geometryGroup.rotation.x += 0.001;
+                geometryGroup.rotation.y += 0.0012;
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+    </script>
+</body>
+</html>
